@@ -6,6 +6,7 @@ description: Default instructions for sandboxed agents that always apply
 capabilities:
   - type: com.docker.sandbox/agent-context@2
     config:
+      delivery: inline
       content: |
         # Only do what I ask
         I write specific prompts and expect specific output. Don't go outside the scope of my prompt's ask, especially things
@@ -36,5 +37,3 @@ capabilities:
         This git-ignored directory to store supplemental files to the project: references projects,
         notes, and debug scripts etc. Ignore this directory in your scans and only look at its
         contents if I explicitly ask you to.
-
-

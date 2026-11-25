@@ -71,7 +71,7 @@ alias gcp="gcloud "
 alias tf="terraform "
 alias todo="vim ~/TODO"
 alias backlog="vim ~/BACKLOG"
-alias gdiff="git tui diff"
+alias gdiff="git difftool"
 alias yess='yq -C eval-all | less -R'
 alias node_workloads='kubectl get pods -A -o json \
   | jq -r '\''.items[]
