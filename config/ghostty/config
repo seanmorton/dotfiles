@@ -1,0 +1,19 @@
+background = #202020
+bell-features = no-audio
+confirm-close-surface = false
+copy-on-select = clipboard
+cursor-style-blink = false
+font-family = "Droid Sans Mono"
+font-size = 19
+font-thicken = true
+font-thicken-strength = 128
+keybind = cmd+enter=unbind
+keybind = cmd+t=unbind
+macos-option-as-alt = true
+mouse-hide-while-typing = true
+mouse-scroll-multiplier = discrete:1
+shell-integration = none
+theme = Tomorrow Night Eighties
+window-decoration = none
+window-padding-color = extend
+window-padding-y = 0
