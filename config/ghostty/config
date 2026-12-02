@@ -16,3 +16,4 @@ theme = seanmorton-vim-tomorrow-night-eighties
 window-decoration = none
 window-padding-color = extend
 window-padding-y = 0
+macos-window-shadow = false
