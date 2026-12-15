@@ -1,0 +1,25 @@
+# syntax=docker/sandbox-kit:3
+#
+# Requires setting an sbx secret named opencode: `sbx secret set opencode`
+# Pi reads OPENCODE_API_KEY directly and infers Opencode's URLs from that.
+schemaVersion: "3"
+kind: mixin
+displayName: OpenCode Credentials
+description: Injects OPENCODE_API_KEY
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow: [opencode.ai]
+  - type: com.docker.sandbox/credential@1
+    config:
+      service: opencode
+      phase: runtime
+      apiKey:
+        name: OPENCODE_API_KEY
+        proxyManaged: true
+        inject:
+          - domain: opencode.ai
+            header: authorization
+            format: "Bearer %s"
