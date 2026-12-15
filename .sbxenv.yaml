@@ -5,7 +5,6 @@ kits:
   - source: docker.io/sbx/pi@sha256:191010b90624945e54850ed82709c0795f6c8d573432a75923c80a9bfcaffcdc
     args:
       model: opencode-go/deepseek-v4.1-flash
+      thinkingLevel: medium
   - source: ./.config/sbx-kits/agents-md
   - source: ./.config/sbx-kits/opencode-credentials
-
-
