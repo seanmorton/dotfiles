@@ -1,0 +1,254 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Synthetic Credentials
+description: Injects SYNTHETIC_API_KEY
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow: [api.synthetic.new]
+  - type: com.docker.sandbox/credential@1
+    config:
+      service: synthetic
+      phase: runtime
+      apiKey:
+        name: SYNTHETIC_API_KEY
+        proxyManaged: true
+        inject:
+          - domain: api.synthetic.new
+            header: authorization
+            format: "Bearer %s"
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      files:
+        - path: /home/agent/.pi/agent/models.json
+          content: |
+            {
+              "$schema": "https://pi.dev/schemas/models.schema.json",
+              "providers": {
+                "synthetic": {
+                  "name": "Synthetic",
+                  "baseUrl": "https://api.synthetic.new/openai/v1",
+                  "api": "openai-completions",
+                  "apiKey": "$SYNTHETIC_API_KEY",
+                  "models": [
+                    {
+                      "id": "syn:large:text",
+                      "name": "syn:large:text",
+                      "reasoning": true,
+                      "input": ["text", "image"],
+                      "contextWindow": 524288,
+                      "maxTokens": 65536,
+                      "cost": {
+                        "input": 0.6,
+                        "output": 1.2,
+                        "cacheRead": 0.03,
+                        "cacheWrite": 0
+                      },
+                      "thinkingLevelMap": {
+                        "off": "none",
+                        "minimal": null,
+                        "low": "low",
+                        "medium": null,
+                        "high": "high",
+                        "xhigh": "xhigh",
+                        "max": "max"
+                      }
+                    },
+                    {
+                      "id": "syn:small:text",
+                      "name": "syn:small:text",
+                      "reasoning": true,
+                      "input": ["text"],
+                      "contextWindow": 196608,
+                      "maxTokens": 65536,
+                      "cost": {
+                        "input": 0.1,
+                        "output": 0.5,
+                        "cacheRead": 0.02,
+                        "cacheWrite": 0
+                      },
+                      "thinkingLevelMap": {
+                        "off": "none",
+                        "minimal": null,
+                        "low": "low",
+                        "medium": "medium",
+                        "high": "high",
+                        "xhigh": null,
+                        "max": null
+                      }
+                    },
+                    {
+                      "id": "syn:large:vision",
+                      "name": "syn:large:vision",
+                      "reasoning": true,
+                      "input": ["text", "image"],
+                      "contextWindow": 524288,
+                      "maxTokens": 65536,
+                      "cost": {
+                        "input": 2,
+                        "output": 10,
+                        "cacheRead": 0.2,
+                        "cacheWrite": 0
+                      },
+                      "thinkingLevelMap": {
+                        "off": null,
+                        "minimal": null,
+                        "low": "low",
+                        "medium": null,
+                        "high": "high",
+                        "xhigh": null,
+                        "max": "max"
+                      }
+                    },
+                    {
+                      "id": "syn:small:vision",
+                      "name": "syn:small:vision",
+                      "reasoning": true,
+                      "input": ["text", "image"],
+                      "contextWindow": 1024000,
+                      "maxTokens": 65536,
+                      "cost": {
+                        "input": 0.08,
+                        "output": 0.4,
+                        "cacheRead": 0.02,
+                        "cacheWrite": 0
+                      },
+                      "thinkingLevelMap": {
+                        "off": null,
+                        "minimal": null,
+                        "low": "low",
+                        "medium": "medium",
+                        "high": null,
+                        "xhigh": "xhigh",
+                        "max": null
+                      }
+                    },
+                    {
+                      "id": "hf:zai-org/GLM-5.3",
+                      "name": "GLM 5.3",
+                      "reasoning": true,
+                      "input": ["text"],
+                      "contextWindow": 524288,
+                      "maxTokens": 65536,
+                      "cost": {
+                        "input": 1.4,
+                        "output": 4.4,
+                        "cacheRead": 0.26,
+                        "cacheWrite": 0
+                      },
+                      "thinkingLevelMap": {
+                        "off": null,
+                        "minimal": null,
+                        "low": "low",
+                        "medium": null,
+                        "high": "high",
+                        "xhigh": null,
+                        "max": "max"
+                      }
+                    },
+                    {
+                      "id": "hf:zai-org/GLM-5.3-Flash",
+                      "name": "GLM 5.3 Flash",
+                      "reasoning": true,
+                      "input": ["text", "image"],
+                      "contextWindow": 524288,
+                      "maxTokens": 65536,
+                      "cost": {
+                        "input": 0.15,
+                        "output": 0.5,
+                        "cacheRead": 0.04,
+                        "cacheWrite": 0
+                      },
+                      "thinkingLevelMap": {
+                        "off": null,
+                        "minimal": null,
+                        "low": "low",
+                        "medium": null,
+                        "high": "high",
+                        "xhigh": null,
+                        "max": "max"
+                      }
+                    },
+                    {
+                      "id": "hf:deepseek-ai/DeepSeek-V4.1-Flash-1214",
+                      "name": "DeepSeek V4.1 Flash 12/14",
+                      "reasoning": true,
+                      "input": ["text", "image"],
+                      "contextWindow": 524288,
+                      "maxTokens": 65536,
+                      "cost": {
+                        "input": 0.6,
+                        "output": 1.2,
+                        "cacheRead": 0.03,
+                        "cacheWrite": 0
+                      },
+                      "thinkingLevelMap": {
+                        "off": "none",
+                        "minimal": null,
+                        "low": "low",
+                        "medium": null,
+                        "high": "high",
+                        "xhigh": "xhigh",
+                        "max": "max"
+                      }
+                    },
+                    {
+                      "id": "hf:moonshotai/Kimi-K3.1-Pro",
+                      "name": "Kimi K3.1 Pro",
+                      "reasoning": true,
+                      "input": ["text", "image"],
+                      "contextWindow": 524288,
+                      "maxTokens": 65536,
+                      "cost": {
+                        "input": 2,
+                        "output": 10,
+                        "cacheRead": 0.2,
+                        "cacheWrite": 0
+                      },
+                      "thinkingLevelMap": {
+                        "off": null,
+                        "minimal": null,
+                        "low": "low",
+                        "medium": null,
+                        "high": "high",
+                        "xhigh": null,
+                        "max": "max"
+                      }
+                    },
+                    {
+                      "id": "hf:Qwen/Qwen3.8-27B",
+                      "name": "Qwen 3.8 27B",
+                      "reasoning": true,
+                      "input": ["text", "image"],
+                      "contextWindow": 262144,
+                      "maxTokens": 65536,
+                      "cost": {
+                        "input": 0.45,
+                        "output": 2.2,
+                        "cacheRead": 0.09,
+                        "cacheWrite": 0
+                      },
+                      "thinkingLevelMap": {
+                        "off": null,
+                        "minimal": null,
+                        "low": "low",
+                        "medium": "medium",
+                        "high": null,
+                        "xhigh": "xhigh",
+                        "max": null
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+        - path: /home/agent/.pi/agent/settings.json
+          content: |
+            {
+              "$schema": "https://pi.dev/schemas/settings.schema.json",
+              "defaultProjectTrust": "always",
+              "enabledModels": ["synthetic/**"]
+            }
