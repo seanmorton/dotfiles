@@ -8,7 +8,9 @@ font-thicken = true
 font-thicken-strength = 128
 keybind = cmd+enter=unbind
 keybind = cmd+t=unbind
+keybind = super+q=close_all_windows
 macos-option-as-alt = true
+macos-window-shadow = false
 mouse-hide-while-typing = true
 mouse-scroll-multiplier = discrete:1
 shell-integration = none
@@ -16,4 +18,3 @@ theme = seanmorton-vim-tomorrow-night-eighties
 window-decoration = none
 window-padding-color = extend
 window-padding-y = 0
-macos-window-shadow = false
