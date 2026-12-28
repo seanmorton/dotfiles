@@ -1,0 +1,38 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Ponytail
+description: Installs the ponytail Claude Code plugin
+args:
+  ponytailRef:
+    default: "v5.4.0"
+    description: ponytail git ref to use
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      install:
+        allow:
+          - github.com
+          - deb.debian.org
+          - dhi.io
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        - description: Install Node.js for the ponytail hooks
+          user: "0"
+          env: [HTTP_PROXY, HTTPS_PROXY, NO_PROXY, http_proxy, https_proxy, no_proxy]
+          command: |
+            set -eu
+            if ! command -v node >/dev/null 2>&1; then
+              apt-get update
+              apt-get install -y --no-install-recommends nodejs-24
+              rm -rf /var/lib/apt/lists/*
+            fi
+        - description: Add the ponytail marketplace and install the plugin
+          user: "1000"
+          env: [HTTP_PROXY, HTTPS_PROXY, NO_PROXY, http_proxy, https_proxy, no_proxy]
+          command: |
+            set -eu
+            claude plugin marketplace add "https://github.com/DietrichGebert/ponytail.git#${{ kit.args.ponytailRef }}"
+            claude plugin install ponytail@ponytail --scope user

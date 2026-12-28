@@ -9,10 +9,11 @@
 
 /********************* Square-off tabs in Firefox Nova */
 .tabbrowser-tab .tab-background {
-  border-radius: 0 !important;
+  border-radius: 6px !important;
+  overflow: clip !important;
 }
 .tabbrowser-tab {
-  --tab-border-radius: 0 !important;
+  --tab-border-radius: 6px !important;
 }
 .tabbrowser-tab {
   --tab-label-mask-size: 0px !important;
@@ -28,4 +29,3 @@
   margin-inline: 0 !important;
 }
 /* Square-off tabs in Firefox Nova *********************/
-
