@@ -6,5 +6,6 @@ kits:
     args:
       model: opencode-go/deepseek-v4.1-flash
       thinkingLevel: medium
+  - source: ./.config/sbx-kits/agents-md
   - source: ./.config/sbx-kits/opencode-provider
   # - source: ./.config/sbx-kits/synthetic-provider
