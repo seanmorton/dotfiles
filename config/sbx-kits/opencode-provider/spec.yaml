@@ -4,8 +4,8 @@
 # Pi reads OPENCODE_API_KEY directly and infers Opencode's URLs from that.
 schemaVersion: "3"
 kind: mixin
-displayName: OpenCode Credentials
-description: Injects OPENCODE_API_KEY
+displayName: OpenCode Provider
+description: Sets up opencode as a provider.
 
 capabilities:
   - type: com.docker.sandbox/network-policy@1

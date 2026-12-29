@@ -1,8 +1,10 @@
 # syntax=docker/sandbox-kit:3
+#
+# Requires setting an sbx secret named synthetic: `sbx secret set synthetic`
 schemaVersion: "3"
 kind: mixin
-displayName: Synthetic Credentials
-description: Injects SYNTHETIC_API_KEY
+displayName: Synthetic Provider
+description: Setups up synthetic as a provider.
 
 capabilities:
   - type: com.docker.sandbox/network-policy@1

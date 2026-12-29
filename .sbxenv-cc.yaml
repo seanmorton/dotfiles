@@ -1,0 +1,6 @@
+schemaVersion: "1"
+workspace: ${{ env.projectDir }}
+agent: claude
+kits:
+  - source: ./.config/sbx-kits/agents-md
+  - source: ./.config/sbx-kits/cc-ponytail

@@ -1,8 +1,0 @@
-schemaVersion: "1"
-workspace: ${{ env.projectDir }}
-agent: pi
-kits:
-  - source: docker.io/sbx/pi@sha256:191010b90624945e54850ed82709c0795f6c8d573432a75923c80a9bfcaffcdc
-  - source: ./.config/sbx-kits/agents-md
-  #- source: ./.config/sbx-kits/opencode-provider
-  - source: ./.config/sbx-kits/synthetic-provider
