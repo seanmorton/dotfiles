@@ -9,19 +9,22 @@ capabilities:
       delivery: inline
       content: |
         # Only do what I ask
-        Stay focused on the task I prompt for. Don't automatically start on the next step - check in first.
-        I work in intentional short feedback loops and don't want solve the problem too eagerly.
+        Stay focused on the task I prompt for. Don't automatically start on the next
+        step - check in first. I work in intentional short feedback loops and don't want
+        to solve the problem too eagerly. Tests are part of the task, not a next step.
+
+        # Only verify with automated checks
+        Run the project's automated tests and checks before you report the work as done.
+        Do not attempt manual testing on your own. If you cannot add an automated check
+        for the task, flag it.
 
         # Simplified English
-        Use ASD-STE100 for all prose that you output.
+        Write all prose in a style close to ASD-STE100.
 
         # No new comments or documentation
-        Never add new comments or documentation. I will write them myself if needed. If existing comments
-        or documentation needs updating, update it yourself and I'll review.
-
-        # Only verify with existing automated checks
-        Solely rely on the project's existing automated checks. Do not attempt manual
-        testing on your own. If an automated check is missing for the task, flag it.
+        Never add new comments or documentation. I will write them myself if needed. If
+        existing comments or documentation needs updating, update it yourself and I'll
+        review.
 
         # Use non-default paths for build/dist/venv/packages etc
         Using the default paths conflicts/overwrites my versions on the host. Create
