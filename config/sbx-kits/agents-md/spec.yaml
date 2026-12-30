@@ -22,9 +22,8 @@ capabilities:
         Write all prose in a style close to ASD-STE100.
 
         # No new comments or documentation
-        Never add new comments or documentation. I will write them myself if needed. If
-        existing comments or documentation needs updating, update it yourself and I'll
-        review.
+        Never add new comments or documentation. I will add them myself if needed. If
+        existing comments or documentation needs updating, update it.
 
         # Use non-default paths for build/dist/venv/packages etc
         Using the default paths conflicts/overwrites my versions on the host. Create
@@ -32,7 +31,7 @@ capabilities:
 
         # Vim swapfiles are fine, that's me!
         Don't call out .swp files you find; I'm editing the code too. I already have
-        them ignored in my ~/.gitignore.
+        them ignored in my ~/.gitignore. Don't tell me to run :e after you make edits.
 
         # Don't modify git state
         Treat git state as readonly and leave git management to me.
