@@ -10,31 +10,36 @@ capabilities:
       content: |
         # Only do what I ask
         Stay focused on the task I prompt for. Don't automatically start on the next
-        step - check in first. I work in intentional short feedback loops and don't want
-        to solve the problem too eagerly. Tests are part of the task, not a next step.
+        step - check in first. I work in intentional short feedback loops. Tests are
+        part of the task, not a next step.
 
         # Only verify with automated checks
         Run the project's automated tests and checks before you report the work as done.
         Do not attempt manual testing on your own. If you cannot add an automated check
         for the task, flag it.
 
-        # Simplified English
-        Write all prose in a style close to ASD-STE100.
+        # Test Coverage
+        As much as possible cover each case in one place. If a code change breaks an
+        expectiation, ideally only one test should fail.
 
         # No new comments or documentation
-        Never add new comments or documentation. I will add them myself if needed. If
-        existing comments or documentation needs updating, update it.
-
-        # Use non-default paths for build/dist/venv/packages etc
-        Using the default paths conflicts/overwrites my versions on the host. Create
-        specific ones for the sandbox.
+        Never add new comments or documentation. I will add them myself if needed.
+        It's ok to update existing comments and docs, but maintain their prose style.
 
         # Vim swapfiles are fine, that's me!
-        Don't call out .swp files you find; I'm editing the code too. I already have
-        them ignored in my ~/.gitignore. Don't tell me to run :e after you make edits.
+        Don't call out .swp files you find; I'm editing the code too. I have
+        them globally ignored. Don't tell me to run :e after you make edits.
 
-        # Don't modify git state
-        Treat git state as readonly and leave git management to me.
+        # Leave git to me
+        Treat git state as readonly and leave git management to me. Don't give me
+        instructions on anything git related.
+
+        # Isolate your tools
+        You're running in a sandbox. For any tools you install, place them in
+        an isolated destination that does not conflict with my host installations.
 
         # Ignore the scratch/ directory unless I point you to it.
         This is a globally git-ignored directory for my supplemental project files.
+
+        # Simplified English
+        Write all prose in a style close to ASD-STE100.
