@@ -109,6 +109,39 @@ function awsctx() {
   export AWS_PROFILE="$(aws configure list-profiles | fzf)"
   echo "Switched to profile ""$AWS_PROFILE""."
 }
+
+# git worktrees
+gitctx() {
+  local dir
+  dir="$(git worktree list | awk '{print $1}' | fzf --prompt='worktree> ')"
+  [ -n "$dir" ] || return 0
+  cd "$dir" && echo "Switched to $(git branch --show-current)."
+}
+gitwta() {
+  local root wt_path
+  root="$(git worktree list --porcelain | awk 'NR==1{sub(/^worktree /,""); print; exit}')" || return 1
+  wt_path="$root/.worktree/$1"
+
+  git worktree add "$wt_path" "$1" 2>/dev/null \
+    || git worktree add "$wt_path" -b "$1" "${2:-HEAD}" \
+    || return 1
+
+  cd "$wt_path" || return 1
+  echo "Switched to $(git branch --show-current) ($PWD)."
+}
+gitwtr() {
+  local dir branch
+  git worktree list | tail -n +2 |
+    fzf --multi --prompt='delete worktree> ' --preview='git -C {1} diff --color=always --merge-base main' \
+      --preview-window=up,75% --layout=reverse |
+    awk '{print $1}' |
+  while read -r dir; do
+    branch="$(git -C "$dir" branch --show-current)"
+    git worktree remove --force "$dir" || continue
+    [ -n "$branch" ] && git branch -D "$branch"
+  done
+}
+
 # https://github.com/will133/vim-dirdiff
 function dirdiff()
 {
