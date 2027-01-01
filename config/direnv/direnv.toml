@@ -1,0 +1,4 @@
+# auto allow any nested .envrc in these paths
+[whitelist]
+prefix = ["~/src/ONE", "~/src/ANOTHA_ONE"]
+
